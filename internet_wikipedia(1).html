@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internet - Wikipedia</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #f8f9fa;
+      --border-color: #a2a9b1;
+      --border-light: #eaecf0;
+      --text-main: #202122;
+      --text-muted: #54595d;
+      --link-color: #3366cc;
+      --link-hover: #447ff5;
+      --link-visited: #795cb2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Stealth trigger styling for the word "ping" */
+    .ping-trigger {
+      cursor: pointer;
+    }
+
+    /* Top Header (Vector 2022 style) */
+    .mw-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 8px 24px;
+      background: #ffffff;
+    }
+
+    .mw-header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mw-hamburger {
+      font-size: 18px;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 4px 6px;
+      user-select: none;
+    }
+
+    .mw-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-main);
+      text-decoration: none !important;
+    }
+
+    .mw-logo-globe {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f8f9fa, #c8ccd1 75%, #72777d);
+      border: 1px solid #a2a9b1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Linux Libertine", Georgia, Times, serif;
+      font-weight: bold;
+      font-size: 20px;
+      color: #202122;
+      box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .mw-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .mw-logo-title {
+      font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      letter-spacing: 0.04em;
+      font-variant: small-caps;
+    }
+
+    .mw-logo-subtitle {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .mw-search-box {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      max-width: 480px;
+      margin: 0 24px;
+    }
+
+    .mw-search-input {
+      width: 100%;
+      height: 32px;
+      padding: 4px 10px;
+      border: 1px solid var(--border-color);
+      border-right: none;
+      border-radius: 2px 0 0 2px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .mw-search-input:focus {
+      border-color: var(--link-color);
+      box-shadow: inset 0 0 0 1px var(--link-color);
+    }
+
+    .mw-search-btn {
+      height: 32px;
+      padding: 0 12px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 0 2px 2px 0;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .mw-search-btn:hover {
+      background-color: #ffffff;
+    }
+
+    .mw-user-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    /* Main Page Layout */
+    .mw-page-container {
+      display: grid;
+      grid-template-columns: 210px minmax(0, 1fr);
+      gap: 28px;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 12px 24px 48px 24px;
+    }
+
+    /* Left Sidebar TOC */
+    .mw-sidebar {
+      position: sticky;
+      top: 16px;
+      align-self: start;
+      font-size: 13px;
+      padding-right: 12px;
+    }
+
+    .mw-toc-header {
+      font-weight: 700;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mw-toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .mw-toc-list li {
+      margin: 5px 0;
+    }
+
+    .mw-toc-list ul {
+      list-style: none;
+      margin: 4px 0 4px 14px;
+      padding: 0;
+    }
+
+    .mw-toc-top {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Article Content Area */
+    .mw-content {
+      max-width: 980px;
+    }
+
+    .mw-first-heading {
+      font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
+      font-size: 28.8px;
+      font-weight: normal;
+      line-height: 1.3;
+      margin: 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .mw-lang-btn {
+      font-family: sans-serif;
+      font-size: 13px;
+      color: var(--link-color);
+      font-weight: 600;
+    }
+
+    .mw-toolbar {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .mw-tabs {
+      display: flex;
+      gap: 16px;
+    }
+
+    .mw-tab {
+      padding: 8px 0 6px 0;
+      color: var(--link-color);
+      border-bottom: 2px solid transparent;
+    }
+
+    .mw-tab.active {
+      color: var(--text-main);
+      border-bottom-color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .mw-site-sub {
+      font-size: 12.8px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .mw-hatnote {
+      font-style: italic;
+      padding-left: 22px;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    /* Infobox */
+    .infobox {
+      float: right;
+      clear: right;
+      width: 285px;
+      margin: 0 0 16px 22px;
+      padding: 8px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .infobox-title {
+      text-align: center;
+      font-size: 15px;
+      font-weight: bold;
+      background-color: #cedff2;
+      padding: 5px;
+      margin-bottom: 8px;
+    }
+
+    .infobox-image {
+      text-align: center;
+      margin-bottom: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 8px;
+    }
+
+    .infobox-caption {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .infobox th {
+      text-align: left;
+      vertical-align: top;
+      padding: 5px 6px 5px 2px;
+      width: 38%;
+      color: var(--text-main);
+    }
+
+    .infobox td {
+      vertical-align: top;
+      padding: 5px 2px;
+    }
+
+    .infobox tr + tr {
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* Headings & Body Text */
+    h2 {
+      font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      font-weight: normal;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 3px;
+      margin: 24px 0 10px 0;
+    }
+
+    h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 18px 0 8px 0;
+    }
+
+    p {
+      margin: 0 0 12px 0;
+    }
+
+    ul.mw-body-list {
+      margin: 6px 0 14px 24px;
+      padding: 0;
+    }
+
+    ul.mw-body-list li {
+      margin-bottom: 5px;
+    }
+
+    sup.reference {
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    /* Thumbnail Diagram Box */
+    .thumb-right {
+      float: right;
+      clear: right;
+      width: 260px;
+      margin: 6px 0 14px 20px;
+      padding: 6px;
+      border: 1px solid #c8ccd1;
+      background-color: var(--bg-subtle);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .thumb-inner {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      padding: 8px;
+      text-align: center;
+    }
+
+    .thumb-caption {
+      margin-top: 6px;
+      color: var(--text-main);
+    }
+
+    /* Wikitable */
+    table.wikitable {
+      border-collapse: collapse;
+      margin: 14px 0;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+      width: 100%;
+    }
+
+    table.wikitable th,
+    table.wikitable td {
+      border: 1px solid var(--border-color);
+      padding: 6px 10px;
+      text-align: left;
+    }
+
+    table.wikitable th {
+      background-color: #eaecf0;
+      font-weight: 700;
+    }
+
+    /* References & Categories */
+    ol.references {
+      font-size: 12.5px;
+      color: var(--text-main);
+      padding-left: 22px;
+      columns: 2;
+      column-gap: 28px;
+    }
+
+    ol.references li {
+      margin-bottom: 6px;
+      break-inside: avoid;
+    }
+
+    .catlinks {
+      margin-top: 28px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      font-size: 13px;
+    }
+
+    .mw-footer {
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 20px 24px 36px 24px;
+      border-top: 1px solid var(--border-color);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 860px) {
+      .mw-page-container {
+        grid-template-columns: 1fr;
+      }
+      .mw-sidebar {
+        display: none;
+      }
+      .infobox,
+      .thumb-right {
+        float: none;
+        width: 100%;
+        margin: 12px 0;
+      }
+      ol.references {
+        columns: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="mw-header">
+    <div class="mw-header-left">
+      <div class="mw-hamburger" title="Main menu">&#9776;</div>
+      <a href="#top" class="mw-logo">
+        <div class="mw-logo-globe">W</div>
+        <div class="mw-logo-text">
+          <span class="mw-logo-title">Wikipedia</span>
+          <span class="mw-logo-subtitle">The Free Encyclopedia</span>
+        </div>
+      </a>
+    </div>
+
+    <form class="mw-search-box" onsubmit="event.preventDefault();">
+      <input type="text" class="mw-search-input" placeholder="Search Wikipedia" aria-label="Search Wikipedia" />
+      <button type="submit" class="mw-search-btn">Search</button>
+    </form>
+
+    <div class="mw-user-links">
+      <a href="#donate">Donate</a>
+      <a href="#create">Create account</a>
+      <a href="#login">Log in</a>
+    </div>
+  </header>
+
+  <!-- Main Grid -->
+  <div class="mw-page-container" id="top">
+
+    <!-- Left Navigation / Table of Contents -->
+    <nav class="mw-sidebar" aria-label="Contents">
+      <div class="mw-toc-header">
+        <span>Contents</span>
+      </div>
+      <ul class="mw-toc-list">
+        <li><a href="#top" class="mw-toc-top">(Top)</a></li>
+        <li><a href="#Terminology">Terminology</a></li>
+        <li>
+          <a href="#Architecture">Architecture and packet switching</a>
+          <ul>
+            <li><a href="#Routing">Routing and peering</a></li>
+            <li><a href="#DNS">Domain Name System</a></li>
+          </ul>
+        </li>
+        <li><a href="#Protocols">Internet protocol suite</a></li>
+        <li><a href="#Diagnostics">Network diagnostics and latency</a></li>
+        <li><a href="#Governance">Governance</a></li>
+        <li><a href="#References">References</a></li>
+      </ul>
+    </nav>
+
+    <!-- Article Body -->
+    <main class="mw-content" id="article-body">
+      <h1 class="mw-first-heading">
+        <span>How the Internet works</span>
+        <span class="mw-lang-btn">184 languages</span>
+      </h1>
+
+      <div class="mw-toolbar">
+        <div class="mw-tabs">
+          <span class="mw-tab active">Article</span>
+          <a href="#talk" class="mw-tab">Talk</a>
+        </div>
+        <div class="mw-tabs">
+          <span class="mw-tab active">Read</span>
+          <a href="#edit" class="mw-tab">Edit</a>
+          <a href="#history" class="mw-tab">View history</a>
+        </div>
+      </div>
+
+      <div class="mw-site-sub">From Wikipedia, the free encyclopedia</div>
+
+      <div class="mw-hatnote">
+        For the global network itself, see <a href="#top">Internet</a>. For the standardized communication rules, see <a href="#Protocols">Internet protocol suite</a>.
+      </div>
+
+      <!-- Infobox -->
+      <aside class="infobox">
+        <div class="infobox-title">Internet Architecture</div>
+        <div class="infobox-image">
+          <svg width="240" height="135" viewBox="0 0 240 135" xmlns="http://www.w3.org/2000/svg" aria-label="Packet routing diagram">
+            <rect x="6" y="10" width="54" height="32" rx="4" fill="#eef4fc" stroke="#3366cc" stroke-width="1.5"/>
+            <text x="33" y="30" font-size="11" text-anchor="middle" fill="#202122">Client</text>
+
+            <rect x="93" y="10" width="54" height="32" rx="4" fill="#f8f9fa" stroke="#54595d" stroke-width="1.5"/>
+            <text x="120" y="30" font-size="11" text-anchor="middle" fill="#202122">Router A</text>
+
+            <rect x="93" y="88" width="54" height="32" rx="4" fill="#f8f9fa" stroke="#54595d" stroke-width="1.5"/>
+            <text x="120" y="108" font-size="11" text-anchor="middle" fill="#202122">Router B</text>
+
+            <rect x="180" y="49" width="54" height="32" rx="4" fill="#eef4fc" stroke="#3366cc" stroke-width="1.5"/>
+            <text x="207" y="69" font-size="11" text-anchor="middle" fill="#202122">Server</text>
+
+            <line x1="60" y1="26" x2="93" y2="26" stroke="#3366cc" stroke-width="1.5"/>
+            <line x1="60" y1="36" x2="93" y2="98" stroke="#72777d" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <line x1="120" y1="42" x2="120" y2="88" stroke="#72777d" stroke-width="1.5"/>
+            <line x1="147" y1="26" x2="180" y2="58" stroke="#3366cc" stroke-width="1.5"/>
+            <line x1="147" y1="104" x2="180" y2="72" stroke="#72777d" stroke-width="1.5" stroke-dasharray="3,2"/>
+          </svg>
+          <div class="infobox-caption">Simplified packet-switched path between a client host and a remote server across autonomous routers.</div>
+        </div>
+        <table>
+          <tr>
+            <th>Core model</th>
+            <td>Packet switching</td>
+          </tr>
+          <tr>
+            <th>Protocol stack</th>
+            <td>TCP/IP (IPv4, IPv6)</td>
+          </tr>
+          <tr>
+            <th>Naming system</th>
+            <td>Domain Name System (DNS)</td>
+          </tr>
+          <tr>
+            <th>Routing protocol</th>
+            <td>Border Gateway Protocol (BGP)</td>
+          </tr>
+          <tr>
+            <th>Standards bodies</th>
+            <td>IETF, ICANN, W3C, IEEE</td>
+          </tr>
+          <tr>
+            <th>Predecessor</th>
+            <td>ARPANET (1969)</td>
+          </tr>
+        </table>
+      </aside>
+
+      <p>
+        The <b>Internet</b> operates as a decentralized global system of interconnected <a href="#Architecture">computer networks</a> that communicate using the <a href="#Protocols">Internet protocol suite</a> (TCP/IP). Rather than relying on a single central hub, the network links millions of private, public, academic, business, and government networks through copper cables, <a href="#Architecture">optical fiber</a>, wireless links, and submarine communications cables.<sup class="reference"><a href="#ref1">[1]</a></sup>
+      </p>
+
+      <p>
+        Information transmitted across the Internet is broken into small, discrete units called <b>packets</b>. Each packet carries both a portion of the payload data and header metadata specifying its source and destination <a href="#Protocols">IP addresses</a>. Specialized hardware devices known as <a href="#Routing">routers</a> examine these headers and forward each packet hop-by-hop toward its destination, often testing link availability with diagnostic echo requests such as a ping.<sup class="reference"><a href="#ref2">[2]</a></sup>
+      </p>
+
+      <h2 id="Terminology">Terminology</h2>
+      <p>
+        In everyday speech, the terms <i>Internet</i> and <i>World Wide Web</i> are frequently used interchangeably, though they refer to distinct layers of technology. The Internet is the underlying physical and logical infrastructure—cables, routers, switches, and low-level communication protocols—whereas the World Wide Web is an information service built on top of that infrastructure using <a href="#Protocols">HTTP</a> and <a href="#Protocols">HTML</a>.<sup class="reference"><a href="#ref3">[3]</a></sup> Other services running over the same physical network include electronic mail, file transfer, streaming media, and real-time voice communication.
+      </p>
+
+      <h2 id="Architecture">Architecture and packet switching</h2>
+      <div class="thumb-right">
+        <div class="thumb-inner">
+          <svg width="230" height="110" viewBox="0 0 230 110" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="12" width="210" height="20" fill="#dbe8f9" stroke="#3366cc"/>
+            <text x="115" y="26" font-size="11" text-anchor="middle" fill="#202122">Application Layer (HTTP, DNS, SSH)</text>
+            <rect x="10" y="36" width="210" height="20" fill="#e6f2e6" stroke="#2e7d32"/>
+            <text x="115" y="50" font-size="11" text-anchor="middle" fill="#202122">Transport Layer (TCP, UDP)</text>
+            <rect x="10" y="60" width="210" height="20" fill="#fff3db" stroke="#b26a00"/>
+            <text x="115" y="74" font-size="11" text-anchor="middle" fill="#202122">Internet Layer (IPv4, IPv6, ICMP)</text>
+            <rect x="10" y="84" width="210" height="20" fill="#f1f3f5" stroke="#54595d"/>
+            <text x="115" y="98" font-size="11" text-anchor="middle" fill="#202122">Link Layer (Ethernet, Wi-Fi)</text>
+          </svg>
+        </div>
+        <div class="thumb-caption">Encapsulation of network data across the four conceptual layers of the TCP/IP model.</div>
+      </div>
+
+      <p>
+        Early telephone networks relied on <i>circuit switching</i>, dedicating an unbroken physical pathway between two callers for the entire duration of a conversation. By contrast, the Internet uses <a href="#Architecture">packet switching</a>, pioneered in the 1960s by Paul Baran, Donald Davies, and Leonard Kleinrock.<sup class="reference"><a href="#ref1">[1]</a></sup>
+      </p>
+      <p>
+        When a user requests a webpage or sends a message, the sending host divides the file into packets typically ranging from a few hundred to 1,500 bytes. Because each packet is routed independently, different packets belonging to the same message may traverse entirely different geographic paths and arrive out of order. At the receiving end, transport protocols reassemble the packets into the original sequence and request retransmission if any packet was dropped along the way.
+      </p>
+
+      <h3 id="Routing">Routing and peering</h3>
+      <p>
+        The Internet is organized hierarchically into <a href="#Routing">Autonomous Systems</a> (AS)—large networks operated by <a href="#Routing">Internet service providers</a> (ISPs), universities, cloud providers, and enterprises. Tier 1 transit networks form the high-capacity backbone, interconnecting with one another at <a href="#Routing">Internet exchange points</a> (IXPs) through settlement-free peering agreements. Using the <a href="#Routing">Border Gateway Protocol</a> (BGP), routers dynamically exchange reachability information so traffic can automatically reroute around congested links or severed undersea cables.
+      </p>
+
+      <h3 id="DNS">Domain Name System</h3>
+      <p>
+        Because numeric IP addresses such as <code>93.184.216.34</code> or <code>2606:2800:220:1:248:1893:25c8:1946</code> are difficult for humans to memorize, the <a href="#DNS">Domain Name System</a> (DNS) acts as a distributed directory. When a browser visits <code>example.org</code>, a recursive DNS resolver queries root servers, top-level domain (TLD) servers, and authoritative name servers to translate the domain name into its corresponding IP address.<sup class="reference"><a href="#ref4">[4]</a></sup>
+      </p>
+
+      <h2 id="Protocols">Internet protocol suite</h2>
+      <p>
+        Communication across heterogeneous hardware is standardized through the four-layer TCP/IP model. Each layer wraps outgoing data with its own control header in a process known as encapsulation:
+      </p>
+
+      <table class="wikitable">
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>Primary responsibility</th>
+            <th>Common protocols</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Application</b></td>
+            <td>Provides user-facing data formatting and session semantics</td>
+            <td>HTTP/3, HTTPS, DNS, SMTP, SSH</td>
+          </tr>
+          <tr>
+            <td><b>Transport</b></td>
+            <td>Manages end-to-end delivery, congestion control, and port multiplexing</td>
+            <td>TCP, UDP, QUIC</td>
+          </tr>
+          <tr>
+            <td><b>Internet</b></td>
+            <td>Handles logical addressing and cross-network packet routing</td>
+            <td>IPv4, IPv6, ICMP</td>
+          </tr>
+          <tr>
+            <td><b>Link</b></td>
+            <td>Transmits frames over physical local media</td>
+            <td>Ethernet (IEEE 802.3), Wi-Fi (IEEE 802.11)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="Diagnostics">Network diagnostics and latency</h2>
+      <p>
+        Network engineers and operating systems measure end-to-end reachability and round-trip delay using utility programs built on the <a href="#Protocols">Internet Control Message Protocol</a> (ICMP). The most widely used diagnostic utility is <a href="#Diagnostics">ping</a>, which transmits an ICMP Echo Request packet to a target host and measures the elapsed time in milliseconds until an Echo Reply returns.<sup class="reference"><a href="#ref2">[2]</a></sup>
+      </p>
+      <p>
+        A low ping time indicates minimal propagation and queuing delay, which is particularly important for interactive applications such as video conferencing and online multiplayer games. Alongside ping, utilities such as <code>traceroute</code> increment the packet's Time to Live (TTL) field to map each intermediate router hop between source and destination.
+      </p>
+
+      <h2 id="Governance">Governance</h2>
+      <p>
+        No single government or corporation owns the Internet. Technical standards are developed through open consensus processes led by the <a href="#Governance">Internet Engineering Task Force</a> (IETF) in documents called <a href="#Governance">Requests for Comments</a> (RFCs), while global IP address blocks and domain name root zones are coordinated by the <a href="#Governance">Internet Corporation for Assigned Names and Numbers</a> (ICANN).<sup class="reference"><a href="#ref4">[4]</a></sup>
+      </p>
+
+      <h2 id="References">References</h2>
+      <ol class="references">
+        <li id="ref1">Leiner, Barry M.; Cerf, Vinton G.; Clark, David D.; Kahn, Robert E.; Kleinrock, Leonard; Lynch, Daniel C.; Postel, Jon; Roberts, Larry G.; Wolff, Stephen (1997). "The Past and Future History of the Internet". <i>Communications of the ACM</i>. <b>40</b> (2): 102–108.</li>
+        <li id="ref2">Postel, Jon (September 1981). <i>Internet Control Message Protocol</i>. IETF. RFC 792. Used by the ping diagnostic utility.</li>
+        <li id="ref3">Berners-Lee, Tim; Cailliau, Robert; Luotonen, Ari; Nielsen, Henrik Frystyk; Secret, Arthur (1994). "The World-Wide Web". <i>Communications of the ACM</i>. <b>37</b> (8): 76–82.</li>
+        <li id="ref4">Mockapetris, Paul (November 1987). <i>Domain Names - Implementation and Specification</i>. IETF. RFC 1035.</li>
+      </ol>
+
+      <div class="catlinks">
+        <a href="#top">Categories</a>:
+        <a href="#top">Internet</a> |
+        <a href="#Architecture">Computer networking</a> |
+        <a href="#Protocols">Internet protocols</a> |
+        <a href="#Architecture">Packet switching</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="mw-footer">
+    <p>This page was last edited on 1 December 2026, at 20:36 (UTC).</p>
+    <p>Text is available under the Creative Commons Attribution-ShareAlike 4.0 License; additional terms may apply.</p>
+  </footer>
+
+  <script>
+    (function () {
+      // Resolve the full path to a.html relative to the current page's directory
+      const targetUrl = new URL('a.html', window.location.href).href;
+
+      function openCloakedPage() {
+        const win = window.open('about:blank', '_blank');
+        if (!win) {
+          alert('Popup blocked! Please allow popups for this page so the about:blank window can open.');
+          return;
+        }
+
+        // Attempt direct HTML injection via fetch() (works when served over http/https)
+        fetch(targetUrl)
+          .then(function (response) {
+            if (!response.ok) {
+              throw new Error('HTTP error ' + response.status);
+            }
+            return response.text();
+          })
+          .then(function (html) {
+            win.document.open();
+            win.document.write(html);
+            win.document.close();
+          })
+          .catch(function () {
+            // Fallback for local file:// URLs where fetch() is blocked by CORS:
+            // Uses the resolved full file:// URL inside a full-viewport iframe in about:blank
+            win.document.open();
+            win.document.write(
+              '<!DOCTYPE html>' +
+              '<html><head><title>about:blank</title>' +
+              '<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#fff;}' +
+              'iframe{border:none;width:100vw;height:100vh;display:block;}</style></head>' +
+              '<body><iframe src="' + targetUrl.replace(/"/g, '&quot;') + '" allowfullscreen></iframe></body></html>'
+            );
+            win.document.close();
+          });
+      }
+
+      // Walk all text nodes inside the page and wrap every whole-word "ping" (case-insensitive)
+      function wrapPingWords(root) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode: function (node) {
+            const parentTag = node.parentNode && node.parentNode.nodeName;
+            if (parentTag === 'SCRIPT' || parentTag === 'STYLE') {
+              return NodeFilter.FILTER_REJECT;
+            }
+            if (/\bping\b/i.test(node.nodeValue)) {
+              return NodeFilter.FILTER_ACCEPT;
+            }
+            return NodeFilter.FILTER_SKIP;
+          }
+        });
+
+        const nodesToProcess = [];
+        let current;
+        while ((current = walker.nextNode())) {
+          nodesToProcess.push(current);
+        }
+
+        nodesToProcess.forEach(function (textNode) {
+          const text = textNode.nodeValue;
+          const regex = /(\bping\b)/gi;
+          const parts = text.split(regex);
+          if (parts.length <= 1) return;
+
+          const fragment = document.createDocumentFragment();
+          parts.forEach(function (part) {
+            if (/^ping$/i.test(part)) {
+              const span = document.createElement('span');
+              span.className = 'ping-trigger';
+              span.textContent = part;
+              span.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                openCloakedPage();
+              });
+              fragment.appendChild(span);
+            } else if (part) {
+              fragment.appendChild(document.createTextNode(part));
+            }
+          });
+
+          textNode.parentNode.replaceChild(fragment, textNode);
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+          wrapPingWords(document.body);
+        });
+      } else {
+        wrapPingWords(document.body);
+      }
+    })();
+  </script>
+</body>
+</html>
